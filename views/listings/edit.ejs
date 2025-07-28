@@ -1,0 +1,62 @@
+<% layout("/layouts/boilerplate") %>
+<div class="mb-3">
+        <h3>Edit your Listings</h3>
+</div>
+
+    <br>
+
+    <form  method="post" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data"> 
+
+<div class="row">
+    <div class="col-8 offset-2">
+    <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input type="text" class="form-control" name="listing[title]" value="<%= listing.title %>" required/>
+        <div class="invalid-feedback">Title is mandatory</div>
+    </div>
+    
+    <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <input type="text" class="form-control" name="listing[description]" value="<%= listing.description %>" required/>
+        <div class="invalid-feedback">Description is mandatory</div>
+    </div>
+
+    <div class="mb-3">
+        <div class="card listing-card" style="width: 18rem;">
+        Current Listing Image
+        <img src="<%= originalImageUrl %>" class="card-img-top" alt="listing_image">
+    </div>
+    
+    <div class="mb-3">
+        <label for="image" class="form-label">New Image</label>
+        <input type="file" class="form-control"name="listing[image]">
+    </div>
+   
+<div class="row">
+    <div class="mb-3 col-md-5">
+        <label for="price" class="form-label">Price</label>
+        <input type="number"  class="form-control" name="listing[price]" value="<%= listing.price %>" required>
+        <div class="invalid-feedback">Price is mandatory</div>
+
+        </div> 
+        
+        <div class="mb-3 col-md-7" >
+            <label for="country" class="form-label">Country</label>
+            <input type="text"  class="form-control"  name="listing[country]" value="<%= listing.country %>" required>
+            <div class="invalid-feedback">Country is mandatory</div>
+
+        </div>
+</div>
+
+    <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input type="text"  class="form-control"  name="listing[location]" value="<%= listing.location %>" required>
+        <div class="invalid-feedback">Location is mandatory</div>
+
+    </div>
+    <br>
+    <button class="btn btn-dark add-btn"> Save & Edit</button>
+</form>
+</div>
+</div>
+
