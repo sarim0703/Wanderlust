@@ -32,8 +32,8 @@ module.exports.showListings = (async (req, res) => {
 module.exports.createListing = (async (req, res, next) => {
     console.log("REQ.FILE",req.file);
     try{
-    let url = req.file.path;
-    let filename = req.file.filename;
+    let url = req.file?.path;
+    let filename = req.file?.filename;
     // console.log(url,"..", filename);
 
     const newListing = new Listing(req.body.listing);
